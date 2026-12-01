@@ -1,14 +1,13 @@
 ﻿using WebCon.WorkFlow.SDK.FormFieldPlugins;
 
-namespace WebCon.BpsExt.AdvancedExamples.FormFieldExtensions.PhoneNumber
+namespace WebCon.BpsExt.AdvancedExamples.FormFieldExtensions.PhoneNumber;
+
+public class PhoneNumberLogic : FormFieldExtension<PhoneNumberLogicConfig>
 {
-    public class PhoneNumberLogic : FormFieldExtension<PhoneNumberLogicConfig>
+    public override object OnDBValueSet(object valueToSet)
     {
-        public override object OnDBValueSet(object valueToSet)
-        {
-            var stringValue = valueToSet as string;
-            stringValue = stringValue.Replace("-", "");
-            return stringValue;
-        }
+        var stringValue = valueToSet as string;
+        stringValue = stringValue.Replace("-", "");
+        return stringValue;
     }
 }

@@ -2,16 +2,17 @@
 using System.Threading.Tasks;
 using WebCon.WorkFlow.SDK.AutenticationPlugins;
 
-namespace WebCon.BpsExt.Examples.CustomAuthentications.DatabaseAuthentication
+namespace WebCon.BpsExt.Examples.CustomAuthentications.DatabaseAuthentication;
+
+public class DBAuthenticationExample : CustomDatabaseAuthentication<DBAuthenticationExampleConfig>
 {
-    public class DBAuthenticationExample : CustomDatabaseAuthentication<DBAuthenticationExampleConfig>
+    public override Task<string> CreateConnectionStringAsync()
     {
-        public override Task<string> CreateConnectionStringAsync()
+        var builder = new SqlConnectionStringBuilder(Configuration.ConnectionString)
         {
-            var builder = new SqlConnectionStringBuilder(Configuration.ConnectionString);
-            builder.Password = "new@1Password";
-            builder.Authentication = SqlAuthenticationMethod.ActiveDirectoryPassword;
-            return Task.FromResult(builder.ConnectionString);
-        }
+            Password = "new@1Password",
+            Authentication = SqlAuthenticationMethod.ActiveDirectoryPassword
+        };
+        return Task.FromResult(builder.ConnectionString);
     }
 }

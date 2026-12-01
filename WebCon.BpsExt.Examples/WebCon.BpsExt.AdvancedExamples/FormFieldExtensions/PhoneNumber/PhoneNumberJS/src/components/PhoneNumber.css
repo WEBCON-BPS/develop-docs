@@ -1,50 +1,61 @@
-.phone-number--clear-btn {
-    background-color: transparent;
-    border: none;
-    margin: 0 4px;
-    width: 34px;
-    cursor: pointer;
-  }
-  
-  .phone-number--prefix {
-    width: 50px;
-    display: inline-block;
-    text-align: center;
-  }
-  
-  .phone-number--number {
-    width: 120px;
-  }
-  
-  .left-bracket {
-    margin-right: 4px;
-  }
+.phone-number {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
 
-  .right-bracket {
-    margin-left: 4px;
-  }
-  .phone-number--separator {
-    display: inline-block;
+.phone-number__bracket {
     font-size: 26px;
-    margin: 2px 4px;
-  }
-  
-  .phone-number--prefix-bracket {
-    display: inline-block;
-    font-size: 34px;
-    vertical-align: bottom;
-  }
-  
-  .clear-btn--image {
-    width: 12px;
-    height: 12px;
-  }
+    color: var(--colorNeutralForeground1);
+}
 
-  .number-field {
+.phone-number__input {
     height: 34px;
     padding: 2px 5px;
     font-size: 14px;
-    color: #444;
-    border: 1px solid #cdcdcd;
-  }
-  
+    color: var(--colorNeutralForeground1);
+    background: var(--colorNeutralBackground1);
+    border: 1px solid var(--colorNeutralStroke1);
+    border-radius: 4px;
+}
+
+.phone-number__prefix {
+    width: 50px;
+    text-align: center;
+}
+
+.phone-number__number {
+    width: 120px;
+    margin-left: 8px;
+}
+
+.phone-number__clear {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.phone-number__clear:hover {
+    background: var(--colorNeutralBackground1Hover);
+}
+
+.phone-number__clear:active {
+    background: var(--colorNeutralBackground1Pressed);
+}
+
+.phone-number__clear:focus-visible {
+    outline: var(--focusWidth) solid transparent;
+    box-shadow: 0 0 0 var(--focusWidth) var(--focusColor);
+}
+
+.phone-number__clear img {
+    width: 12px;
+    height: 12px;
+}
