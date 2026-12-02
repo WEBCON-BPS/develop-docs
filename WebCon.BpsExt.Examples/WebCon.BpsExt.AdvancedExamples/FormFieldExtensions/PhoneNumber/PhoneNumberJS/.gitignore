@@ -1,0 +1,5 @@
+node_modules/
+# Build output: dist/ (bundles) and package/ (.bpspkg)
+dist/
+package/
+*.tgz

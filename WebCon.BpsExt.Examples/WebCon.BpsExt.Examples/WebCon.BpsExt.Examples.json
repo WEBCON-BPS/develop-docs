@@ -1,4 +1,11 @@
 {
+  "$schema": "https://developer.webcon.com/schemas/package-manifest/v1/package-manifest.schema.json",
+  "package": {
+    "guid": "120a2abc-ae2f-4d67-baaa-c19d71a3588c",
+    "name": "WEBCON SDK examples",
+    "description": "Example plugins showing custom actions, custom authentications and a form field extension built with the WEBCON SDK.",
+    "version": "1.0.0"
+  },
   "extensions": [
     {
       "guid": "d5a0b728-1fb9-4350-98d8-1cd66e9479a8",
@@ -6,7 +13,8 @@
       "description": "Extenions modifies the connectionString passed in the configuration",
       "assembly": "WebCon.BpsExt.Examples",
       "class": "WebCon.BpsExt.Examples.CustomAuthentications.DatabaseAuthentication.DBAuthenticationExample",
-      "type": "CustomDatabaseAuthentication"
+      "type": "CustomDatabaseAuthentication",
+      "consents": {}
     },
     {
       "guid": "c9384a57-4590-4dfb-b4be-87e648635945",
@@ -14,7 +22,12 @@
       "description": "Extension returns client with authorization header set with the value passed in the configuration",
       "assembly": "WebCon.BpsExt.Examples",
       "class": "WebCon.BpsExt.Examples.CustomAuthentications.RestAuthentication.RestAuthenticationExample",
-      "type": "CustomRESTAuthentication"
+      "type": "CustomRESTAuthentication",
+      "consents": {
+        "network:outbound": {
+          "reason": "Creates the HTTP client, with the configured API key in the authorization header, that is used to call the REST service."
+        }
+      }
     },
     {
       "guid": "9da83e9b-f1f7-4097-ac88-b256f91f79c8",
@@ -22,7 +35,8 @@
       "description": "Phone Number form field extensions with only logic part",
       "assembly": "WebCon.BpsExt.Examples",
       "class": "WebCon.BpsExt.Examples.FormFieldExtensions.PhoneNumber.PhoneNumberLogic",
-      "type": "FormFieldExtension"
+      "type": "FormFieldExtension",
+      "consents": {}
     },
     {
       "guid": "87c696a1-583b-4b52-ba53-7ab3cc290c65",
@@ -30,7 +44,12 @@
       "description": "Action sets the item list values based on table returned from SQL query",
       "assembly": "WebCon.BpsExt.Examples",
       "class": "WebCon.BpsExt.Examples.CustomActions.SetItemList.SetItemList",
-      "type": "CustomAction"
+      "type": "CustomAction",
+      "consents": {
+        "database:access": {
+          "reason": "Runs the configured SQL query that returns the rows to put into the item list."
+        }
+      }
     },
     {
       "guid": "6ac52e93-89a4-4242-bde7-6c588db952f3",
@@ -38,7 +57,10 @@
       "description": "Action starts new document",
       "assembly": "WebCon.BpsExt.Examples",
       "class": "WebCon.BpsExt.Examples.CustomActions.StartNewDocument.StartNewDocument",
-      "type": "CustomAction"
+      "type": "CustomAction",
+      "consents": {
+        "documents:write": {}
+      }
     },
     {
       "guid": "9afbf904-831f-49a7-ab8d-26408340e37a",
@@ -46,11 +68,19 @@
       "description": "Action copies an attachment from one document to another ",
       "assembly": "WebCon.BpsExt.Examples",
       "class": "WebCon.BpsExt.Examples.CustomActions.CopyAttachment.CopyAttachment",
-      "type": "CustomAction"
+      "type": "CustomAction",
+      "consents": {
+        "attachments:read": {},
+        "attachments:write": {
+          "reason": "Adds a copy of the selected attachment to the target workflow instance."
+        },
+        "database:access": {
+          "reason": "Runs the configured SQL queries that return the ID of the attachment to copy and the ID of the target workflow instance."
+        }
+      }
     }
   ],
   "dependencies": [
     "WebCon.BpsExt.Examples"
-  ],
-  "version": "25"
+  ]
 }

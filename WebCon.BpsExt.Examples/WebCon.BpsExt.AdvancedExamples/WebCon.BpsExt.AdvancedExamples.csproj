@@ -8,7 +8,7 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>WebCon.BpsExt.AdvancedExamples</RootNamespace>
     <AssemblyName>WebCon.BpsExt.AdvancedExamples</AssemblyName>
-    <TargetFramework>netstandard2.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <FileAlignment>512</FileAlignment>
     <SignAssembly>true</SignAssembly>
     <AssemblyOriginatorKeyFile>temporary_key.snk</AssemblyOriginatorKeyFile>
@@ -49,22 +49,24 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="FormFieldExtensions\PhoneNumber\PhoneNumberJS\.eslintrc.json" />
+    <Content Include="FormFieldExtensions\PhoneNumber\PhoneNumberJS\eslint.config.mjs" />
     <Content Include="FormFieldExtensions\PhoneNumber\PhoneNumberJS\package.json" />
+    <Content Include="FormFieldExtensions\PhoneNumber\PhoneNumberJS\tsconfig.json" />
     <Content Include="FormFieldExtensions\PhoneNumber\PhoneNumberJS\src\assets\clear.png" />
     <Content Include="FormFieldExtensions\PhoneNumber\PhoneNumberJS\src\components\PhoneNumber.css" />
     <Content Include="FormFieldExtensions\PhoneNumber\PhoneNumberJS\src\manifest.json" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="FormFieldExtensions\PhoneNumber\PhoneNumberJS\.gitignore" />
     <None Include="FormFieldExtensions\PhoneNumber\PhoneNumberJS\.prettierrc" />
     <None Include="FormFieldExtensions\PhoneNumber\PhoneNumberJS\gulpfile.js" />
     <None Include="FormFieldExtensions\PhoneNumber\PhoneNumberJS\README.md" />
-    <None Include="FormFieldExtensions\PhoneNumber\PhoneNumberJS\src\AdditionalValidator.js" />
-    <None Include="FormFieldExtensions\PhoneNumber\PhoneNumberJS\src\components\Number.js" />
-    <None Include="FormFieldExtensions\PhoneNumber\PhoneNumberJS\src\components\PhoneNumber.js" />
-    <None Include="FormFieldExtensions\PhoneNumber\PhoneNumberJS\src\components\Prefix.js" />
-    <None Include="FormFieldExtensions\PhoneNumber\PhoneNumberJS\src\CustomControlComponent.js" />
-    <None Include="FormFieldExtensions\PhoneNumber\PhoneNumberJS\src\EmptyValueValidator.js" />
+    <None Include="FormFieldExtensions\PhoneNumber\PhoneNumberJS\src\AdditionalValidator.ts" />
+    <None Include="FormFieldExtensions\PhoneNumber\PhoneNumberJS\src\components\PatternInput.tsx" />
+    <None Include="FormFieldExtensions\PhoneNumber\PhoneNumberJS\src\components\PhoneNumber.tsx" />
+    <None Include="FormFieldExtensions\PhoneNumber\PhoneNumberJS\src\CustomControlComponent.tsx" />
+    <None Include="FormFieldExtensions\PhoneNumber\PhoneNumberJS\src\EmptyValueValidator.ts" />
+    <None Include="FormFieldExtensions\PhoneNumber\PhoneNumberJS\src\phoneNumber.ts" />
     <None Include="WebCon.BpsExt.AdvancedExamples.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
@@ -74,7 +76,8 @@
     <Folder Include="Publish\" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="System.Data.DataSetExtensions" Version="4.5.0" />
-    <PackageReference Include="WEBCON.BPS.2025.SDK.Libraries" Version="25.1.1.15" />
+    <PackageReference Include="WEBCON.SDK" Version="2027.1.1.21">
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </PackageReference>
   </ItemGroup>
 </Project>

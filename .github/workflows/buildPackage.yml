@@ -6,34 +6,37 @@ on:
 jobs:
   build:
 
-    runs-on: windows-2019
+    runs-on: windows-latest
+
+    defaults:
+      run:
+        working-directory: WebCon.BpsExt.Examples
 
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v4
     - name: Setup .NET
-      uses: actions/setup-dotnet@v2
+      uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: 6.0.x       
+        dotnet-version: 10.0.x
     - name: Restore dependencies
-      run: dotnet restore WebCon.BpsExt.Examples/WebCon.BpsExt.Examples.sln
+      run: dotnet restore WebCon.BpsExt.Examples.sln
     - name: Build
-      run: dotnet build WebCon.BpsExt.Examples/WebCon.BpsExt.Examples.sln  --no-restore --configuration Release 
-    - uses: actions/upload-artifact@v3
+      run: dotnet build WebCon.BpsExt.Examples.sln --no-restore --configuration Release
+    - uses: actions/upload-artifact@v4
       with:
         name: WebCon.BpsExt.AdvancedExamples
         path: |
-          WebCon.BpsExt.Examples/WebCon.BpsExt.AdvancedExamples/bin/Release/netstandard2.0/WebCon.BpsExt.AdvancedExamples.dll
-          WebCon.BpsExt.Examples/WebCon.BpsExt.AdvancedExamples/bin/Release/netstandard2.0/WebCon.BpsExt.AdvancedExamples.json
-    - uses: actions/upload-artifact@v3
+          WebCon.BpsExt.Examples/WebCon.BpsExt.AdvancedExamples/bin/Release/net10.0/WebCon.BpsExt.AdvancedExamples.dll
+          WebCon.BpsExt.Examples/WebCon.BpsExt.AdvancedExamples/bin/Release/net10.0/WebCon.BpsExt.AdvancedExamples.json
+    - uses: actions/upload-artifact@v4
       with:
         name: WebCon.BpsExt.Examples
         path: |
-          WebCon.BpsExt.Examples/WebCon.BpsExt.Examples/bin/Release/netstandard2.0/WebCon.BpsExt.Examples.dll
-          WebCon.BpsExt.Examples/WebCon.BpsExt.Examples/bin/Release/netstandard2.0/WebCon.BpsExt.Examples.json
-    - uses: actions/upload-artifact@v3
+          WebCon.BpsExt.Examples/WebCon.BpsExt.Examples/bin/Release/net10.0/WebCon.BpsExt.Examples.dll
+          WebCon.BpsExt.Examples/WebCon.BpsExt.Examples/bin/Release/net10.0/WebCon.BpsExt.Examples.json
+    - uses: actions/upload-artifact@v4
       with:
         name: WebCon.BpsExt.QuickStart
         path: |
-          WebCon.BpsExt.Examples/WebCon.BpsExt.QuickStart/bin/Release/netstandard2.0/WebCon.BpsExt.QuickStart.dll
-          WebCon.BpsExt.Examples/WebCon.BpsExt.QuickStart/bin/Release/netstandard2.0/WebCon.BpsExt.QuickStart.json
-          
+          WebCon.BpsExt.Examples/WebCon.BpsExt.QuickStart/bin/Release/net10.0/WebCon.BpsExt.QuickStart.dll
+          WebCon.BpsExt.Examples/WebCon.BpsExt.QuickStart/bin/Release/net10.0/WebCon.BpsExt.QuickStart.json

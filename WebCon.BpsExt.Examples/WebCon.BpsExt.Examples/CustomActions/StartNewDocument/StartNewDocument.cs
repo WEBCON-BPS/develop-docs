@@ -6,61 +6,60 @@ using WebCon.WorkFlow.SDK.ActionPlugins.Model;
 using WebCon.WorkFlow.SDK.Documents;
 using WebCon.WorkFlow.SDK.Documents.Model;
 
-namespace WebCon.BpsExt.Examples.CustomActions.StartNewDocument
+namespace WebCon.BpsExt.Examples.CustomActions.StartNewDocument;
+
+public class StartNewDocument : CustomAction<StartNewDocumentConfig>
 {
-    public class StartNewDocument : CustomAction<StartNewDocumentConfig>
+
+    private readonly StringBuilder _logger = new();
+    public override async Task RunAsync(RunCustomActionParams args)
     {
-
-        StringBuilder _logger = new StringBuilder();
-        public override async Task RunAsync(RunCustomActionParams args)
+        try
         {
-            try
-            {
-                var manager = new DocumentsManager(args.Context);
-                var newDocument = await GetNewDocumentAsync(manager);
-                await SetFieldsAsync(newDocument);
-                await StartNewWorkFlowAsync(newDocument, manager);
-            }
-            catch (Exception ex)
-            {
-                args.HasErrors = true;
-                args.Message = ex.Message;
-                _logger.AppendLine(ex.ToString());
-            }
-            finally
-            {
-                args.LogMessage = _logger.ToString();
-                args.Context.PluginLogger.AppendDebug(_logger.ToString());
-            }
+            var manager = new DocumentsManager(args.Context);
+            var newDocument = await GetNewDocumentAsync(manager);
+            await SetFieldsAsync(newDocument);
+            await StartNewWorkFlowAsync(newDocument, manager);
         }
-
-        private async Task StartNewWorkFlowAsync(NewDocumentData newDocument, DocumentsManager manager)
+        catch (Exception ex)
         {
-            _logger.AppendLine("Starting new document");
-            var startNewWorkFlowParams = new StartNewWorkFlowParams()
-            {
-                DocumentToStart = newDocument,
-                PathID = Configuration.StartPathId
-            };
-            await manager.StartNewWorkFlowAsync(startNewWorkFlowParams);
+            args.HasErrors = true;
+            args.Message = ex.Message;
+            _logger.AppendLine(ex.ToString());
         }
-
-        private async Task SetFieldsAsync(NewDocumentData newDocument)
+        finally
         {
-            _logger.AppendLine("Setting fields on new document");
-            foreach (var field in Configuration.FieldsValues)
-                await newDocument.SetFieldValueAsync(field.FieldId, field.Value);          
+            args.LogMessage = _logger.ToString();
+            args.Context.PluginLogger.AppendDebug(_logger.ToString());
         }
+    }
 
-        private async Task<NewDocumentData> GetNewDocumentAsync(DocumentsManager manager)
+    private async Task StartNewWorkFlowAsync(NewDocumentData newDocument, DocumentsManager manager)
+    {
+        _logger.AppendLine("Starting new document");
+        var startNewWorkFlowParams = new StartNewWorkFlowParams()
         {
-            _logger.AppendLine("Getting new document");
-            var getNewDocuemntParms = new GetNewDocumentParams()
-            {
-                DocTypeID = Configuration.TypeId,
-                WorkFlowID = Configuration.WorkflowId
-            };
-            return await manager.GetNewDocumentAsync(getNewDocuemntParms);
-        }
+            DocumentToStart = newDocument,
+            PathID = Configuration.StartPathId
+        };
+        await manager.StartNewWorkFlowAsync(startNewWorkFlowParams);
+    }
+
+    private async Task SetFieldsAsync(NewDocumentData newDocument)
+    {
+        _logger.AppendLine("Setting fields on new document");
+        foreach (var field in Configuration.FieldsValues)
+            await newDocument.SetFieldValueAsync(field.FieldId, field.Value);
+    }
+
+    private async Task<NewDocumentData> GetNewDocumentAsync(DocumentsManager manager)
+    {
+        _logger.AppendLine("Getting new document");
+        var getNewDocuemntParms = new GetNewDocumentParams()
+        {
+            DocTypeID = Configuration.TypeId,
+            WorkFlowID = Configuration.WorkflowId
+        };
+        return await manager.GetNewDocumentAsync(getNewDocuemntParms);
     }
 }

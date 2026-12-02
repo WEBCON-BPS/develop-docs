@@ -1,0 +1,8 @@
+[
+  {
+    "Guid": "8c70be35-4f98-4970-b25a-8b4e692a5857",
+    "Name": "PhoneNumberJS",
+    "Type": "FormFieldExtension",
+    "BPSControl": "PhoneNumberJS"
+  }
+]

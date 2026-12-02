@@ -1,4 +1,11 @@
 {
+  "$schema": "https://developer.webcon.com/schemas/package-manifest/v1/package-manifest.schema.json",
+  "package": {
+    "guid": "cace7bc5-ff78-4238-86ce-f3bd14809c58",
+    "name": "WEBCON SDK quick start",
+    "description": "Minimal example plugins for getting started with the WEBCON SDK: a custom data source and a custom action.",
+    "version": "1.0.0"
+  },
   "extensions": [
     {
       "guid": "467f4dcd-5c44-4f5b-b551-8ba9a43fea3f",
@@ -6,7 +13,8 @@
       "description": "Example custom data source returning static data",
       "assembly": "WebCon.BpsExt.QuickStart",
       "class": "WebCon.BpsExt.QuickStart.CustomDataSourceExample.CustomDataSourceExample",
-      "type": "CustomDataSource"
+      "type": "CustomDataSource",
+      "consents": {}
     },
     {
       "guid": "702e9a36-55b1-4dfc-b487-618f98980c4a",
@@ -14,11 +22,11 @@
       "description": "Action sets field with the passed value",
       "assembly": "WebCon.BpsExt.QuickStart",
       "class": "WebCon.BpsExt.QuickStart.SetFormField.SetFormField",
-      "type": "CustomAction"
+      "type": "CustomAction",
+      "consents": {}
     }
   ],
   "dependencies": [
     "WebCon.BpsExt.QuickStart"
-  ],
-  "version": "25"
+  ]
 }
