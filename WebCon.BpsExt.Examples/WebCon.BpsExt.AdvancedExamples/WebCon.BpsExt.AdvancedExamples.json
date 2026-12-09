@@ -2,15 +2,39 @@
   "$schema": "https://developer.webcon.com/schemas/package-manifest/v1/package-manifest.schema.json",
   "package": {
     "guid": "f053426f-cfc6-41e9-8e47-9a4373631efa",
-    "name": "WEBCON SDK advanced examples",
-    "description": "Advanced example plugins built with the WEBCON SDK: a form field extension with a JavaScript UI and a recurrent custom action.",
+    "name": {
+      "default": "WEBCON SDK advanced examples",
+      "translations": {
+        "pl": "Zaawansowane przykłady WEBCON SDK",
+        "de": "Erweiterte Beispiele für das WEBCON SDK"
+      }
+    },
+    "description": {
+      "default": "Advanced example plugins built with the WEBCON SDK: a form field extension with a JavaScript UI and a recurrent custom action.",
+      "translations": {
+        "pl": "Zaawansowane przykładowe dodatki zbudowane z użyciem WEBCON SDK: rozszerzenie atrybutu formularza z interfejsem w JavaScript i cykliczna akcja użytkownika.",
+        "de": "Erweiterte, mit dem WEBCON SDK erstellte Beispiel-Plugins: eine Formularfelderweiterung mit einer JavaScript-Oberfläche und eine zyklische benutzerdefinierte Aktion."
+      }
+    },
     "version": "1.0.0"
   },
   "extensions": [
     {
       "guid": "2f39bad9-bd73-4bc6-afd0-c18938006311",
-      "name": "Phone Number",
-      "description": "Phone Number form field extensions with logic and UI parts",
+      "name": {
+        "default": "Phone number",
+        "translations": {
+          "pl": "Numer telefonu",
+          "de": "Telefonnummer"
+        }
+      },
+      "description": {
+        "default": "Phone number form field extension with the logic and UI parts.",
+        "translations": {
+          "pl": "Rozszerzenie atrybutu formularza dla numeru telefonu, zawierające część logiczną i interfejs użytkownika.",
+          "de": "Formularfelderweiterung für Telefonnummern mit Logik- und UI-Teil."
+        }
+      },
       "assembly": "WebCon.BpsExt.AdvancedExamples",
       "class": "WebCon.BpsExt.AdvancedExamples.FormFieldExtensions.PhoneNumber.PhoneNumberLogic",
       "type": "FormFieldExtension",
@@ -19,15 +43,39 @@
     },
     {
       "guid": "41937d77-d42c-4c7d-bc46-c7e0e2a5d103",
-      "name": "Phone Number UI",
-      "description": "Phone Number form field extensions with only UI part",
+      "name": {
+        "default": "Phone number (UI only)",
+        "translations": {
+          "pl": "Numer telefonu (tylko interfejs)",
+          "de": "Telefonnummer (nur UI)"
+        }
+      },
+      "description": {
+        "default": "Phone number form field extension with the UI part only.",
+        "translations": {
+          "pl": "Rozszerzenie atrybutu formularza dla numeru telefonu, zawierające tylko interfejs użytkownika.",
+          "de": "Formularfelderweiterung für Telefonnummern, nur mit dem UI-Teil."
+        }
+      },
       "type": "FormFieldExtension",
       "bpsControl": "PhoneNumberJS"
     },
     {
       "guid": "812940bf-39e1-48c6-b999-9750de40c956",
-      "name": "UpdateMultipleDocumentsOnCycle",
-      "description": "Action updates multiple documents based on an SQL query. Action can be used only on cycle",
+      "name": {
+        "default": "Update multiple workflow instances",
+        "translations": {
+          "pl": "Aktualizuj wiele elementów obiegu",
+          "de": "Mehrere Elemente aktualisieren"
+        }
+      },
+      "description": {
+        "default": "Updates multiple workflow instances based on an SQL query. Can be used only as a recurrent action.",
+        "translations": {
+          "pl": "Aktualizuje wiele elementów obiegu na podstawie zapytania SQL. Może być używana tylko jako akcja cykliczna.",
+          "de": "Aktualisiert mehrere Elemente auf Grundlage einer SQL-Abfrage. Kann nur als zyklische Aktion verwendet werden."
+        }
+      },
       "assembly": "WebCon.BpsExt.AdvancedExamples",
       "class": "WebCon.BpsExt.AdvancedExamples.CustomActions.UpdateMultipleDocumentsOnCycle.UpdateMultipleDocumentsOnCycle",
       "type": "CustomAction",
@@ -36,12 +84,24 @@
       ],
       "consents": {
         "database:access": {
-          "reason": "Runs the configured SQL query that returns the workflow instances to update and the values to set."
+          "reason": {
+            "default": "Runs the configured SQL query that returns the workflow instances to update and the values to set.",
+            "translations": {
+              "pl": "Wykonuje skonfigurowane zapytanie SQL zwracające elementy obiegu do zaktualizowania i wartości do ustawienia.",
+              "de": "Führt die konfigurierte SQL-Abfrage aus, die die zu aktualisierenden Elemente und die festzulegenden Werte zurückgibt."
+            }
+          }
         },
         "documents:read": {},
         "documents:write": {},
         "security:bypass": {
-          "reason": "Runs on a cycle without a user context, so it reads and updates the selected workflow instances regardless of permissions."
+          "reason": {
+            "default": "Runs as a recurrent action without a user context, so it reads and updates the selected workflow instances regardless of permissions.",
+            "translations": {
+              "pl": "Działa jako akcja cykliczna bez kontekstu użytkownika, dlatego odczytuje i aktualizuje wybrane elementy obiegu niezależnie od uprawnień.",
+              "de": "Wird als zyklische Aktion ohne Benutzerkontext ausgeführt und liest und aktualisiert die ausgewählten Elemente daher unabhängig von Berechtigungen."
+            }
+          }
         }
       }
     }
