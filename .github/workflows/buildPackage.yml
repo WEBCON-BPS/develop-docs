@@ -18,25 +18,38 @@ jobs:
       uses: actions/setup-dotnet@v4
       with:
         dotnet-version: 10.0.x
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: 24.x
     - name: Restore dependencies
       run: dotnet restore WebCon.BpsExt.Examples.sln
     - name: Build
       run: dotnet build WebCon.BpsExt.Examples.sln --no-restore --configuration Release
+    - name: Build PhoneNumberJS control
+      working-directory: WebCon.BpsExt.Examples/WebCon.BpsExt.AdvancedExamples/FormFieldExtensions/PhoneNumber/PhoneNumberJS
+      run: npm install
+    - name: Copy PhoneNumberJS control to output
+      run: Copy-Item WebCon.BpsExt.AdvancedExamples/FormFieldExtensions/PhoneNumber/PhoneNumberJS/package/PhoneNumberJS.bpspkg WebCon.BpsExt.AdvancedExamples/bin/Release/net10.0/
     - uses: actions/upload-artifact@v4
       with:
         name: WebCon.BpsExt.AdvancedExamples
+        if-no-files-found: error
         path: |
           WebCon.BpsExt.Examples/WebCon.BpsExt.AdvancedExamples/bin/Release/net10.0/WebCon.BpsExt.AdvancedExamples.dll
           WebCon.BpsExt.Examples/WebCon.BpsExt.AdvancedExamples/bin/Release/net10.0/WebCon.BpsExt.AdvancedExamples.json
+          WebCon.BpsExt.Examples/WebCon.BpsExt.AdvancedExamples/bin/Release/net10.0/PhoneNumberJS.bpspkg
     - uses: actions/upload-artifact@v4
       with:
         name: WebCon.BpsExt.Examples
+        if-no-files-found: error
         path: |
           WebCon.BpsExt.Examples/WebCon.BpsExt.Examples/bin/Release/net10.0/WebCon.BpsExt.Examples.dll
           WebCon.BpsExt.Examples/WebCon.BpsExt.Examples/bin/Release/net10.0/WebCon.BpsExt.Examples.json
     - uses: actions/upload-artifact@v4
       with:
         name: WebCon.BpsExt.QuickStart
+        if-no-files-found: error
         path: |
           WebCon.BpsExt.Examples/WebCon.BpsExt.QuickStart/bin/Release/net10.0/WebCon.BpsExt.QuickStart.dll
           WebCon.BpsExt.Examples/WebCon.BpsExt.QuickStart/bin/Release/net10.0/WebCon.BpsExt.QuickStart.json

@@ -2,15 +2,39 @@
   "$schema": "https://developer.webcon.com/schemas/package-manifest/v1/package-manifest.schema.json",
   "package": {
     "guid": "120a2abc-ae2f-4d67-baaa-c19d71a3588c",
-    "name": "WEBCON SDK examples",
-    "description": "Example plugins showing custom actions, custom authentications and a form field extension built with the WEBCON SDK.",
+    "name": {
+      "default": "WEBCON SDK examples",
+      "translations": {
+        "pl": "Przykłady WEBCON SDK",
+        "de": "Beispiele für das WEBCON SDK"
+      }
+    },
+    "description": {
+      "default": "Example plugins showing custom actions, custom authentications and a form field extension built with the WEBCON SDK.",
+      "translations": {
+        "pl": "Przykładowe dodatki zbudowane z użyciem WEBCON SDK, pokazujące akcje użytkownika, niestandardowe uwierzytelnianie i rozszerzenie atrybutu formularza.",
+        "de": "Mit dem WEBCON SDK erstellte Beispiel-Plugins für benutzerdefinierte Aktionen, benutzerdefinierte Authentifizierungen und eine Formularfelderweiterung."
+      }
+    },
     "version": "1.0.0"
   },
   "extensions": [
     {
       "guid": "d5a0b728-1fb9-4350-98d8-1cd66e9479a8",
-      "name": "DBAuthenticationExample",
-      "description": "Extenions modifies the connectionString passed in the configuration",
+      "name": {
+        "default": "Example database authentication",
+        "translations": {
+          "pl": "Przykładowe uwierzytelnianie bazy danych",
+          "de": "Beispiel für eine Datenbankauthentifizierung"
+        }
+      },
+      "description": {
+        "default": "Modifies the connection string passed in the configuration.",
+        "translations": {
+          "pl": "Modyfikuje parametry połączenia przekazane w konfiguracji.",
+          "de": "Ändert die in der Konfiguration übergebene Verbindungszeichenfolge."
+        }
+      },
       "assembly": "WebCon.BpsExt.Examples",
       "class": "WebCon.BpsExt.Examples.CustomAuthentications.DatabaseAuthentication.DBAuthenticationExample",
       "type": "CustomDatabaseAuthentication",
@@ -18,21 +42,51 @@
     },
     {
       "guid": "c9384a57-4590-4dfb-b4be-87e648635945",
-      "name": "RestAuthenticationExample",
-      "description": "Extension returns client with authorization header set with the value passed in the configuration",
+      "name": {
+        "default": "Example REST authentication",
+        "translations": {
+          "pl": "Przykładowe uwierzytelnianie REST",
+          "de": "Beispiel für eine REST-Authentifizierung"
+        }
+      },
+      "description": {
+        "default": "Returns an HTTP client whose authorization header is set to the value passed in the configuration.",
+        "translations": {
+          "pl": "Zwraca klienta HTTP z nagłówkiem autoryzacji ustawionym na wartość przekazaną w konfiguracji.",
+          "de": "Gibt einen HTTP-Client zurück, dessen Autorisierungsheader auf den in der Konfiguration übergebenen Wert gesetzt ist."
+        }
+      },
       "assembly": "WebCon.BpsExt.Examples",
       "class": "WebCon.BpsExt.Examples.CustomAuthentications.RestAuthentication.RestAuthenticationExample",
       "type": "CustomRESTAuthentication",
       "consents": {
         "network:outbound": {
-          "reason": "Creates the HTTP client, with the configured API key in the authorization header, that is used to call the REST service."
+          "reason": {
+            "default": "Creates the HTTP client, with the configured API key in the authorization header, that is used to call the REST service.",
+            "translations": {
+              "pl": "Tworzy klienta HTTP z kluczem API z konfiguracji w nagłówku autoryzacji, używanego do wywołań usługi REST.",
+              "de": "Erstellt den HTTP-Client mit dem konfigurierten API-Schlüssel im Autorisierungsheader, der für Aufrufe des REST-Dienstes verwendet wird."
+            }
+          }
         }
       }
     },
     {
       "guid": "9da83e9b-f1f7-4097-ac88-b256f91f79c8",
-      "name": "Phone Number",
-      "description": "Phone Number form field extensions with only logic part",
+      "name": {
+        "default": "Phone number (logic only)",
+        "translations": {
+          "pl": "Numer telefonu (tylko logika)",
+          "de": "Telefonnummer (nur Logik)"
+        }
+      },
+      "description": {
+        "default": "Phone number form field extension with the logic part only.",
+        "translations": {
+          "pl": "Rozszerzenie atrybutu formularza dla numeru telefonu, zawierające tylko część logiczną.",
+          "de": "Formularfelderweiterung für Telefonnummern, nur mit dem Logikteil."
+        }
+      },
       "assembly": "WebCon.BpsExt.Examples",
       "class": "WebCon.BpsExt.Examples.FormFieldExtensions.PhoneNumber.PhoneNumberLogic",
       "type": "FormFieldExtension",
@@ -40,21 +94,51 @@
     },
     {
       "guid": "87c696a1-583b-4b52-ba53-7ab3cc290c65",
-      "name": "SetItemList",
-      "description": "Action sets the item list values based on table returned from SQL query",
+      "name": {
+        "default": "Fill item list",
+        "translations": {
+          "pl": "Wypełnij listę pozycji",
+          "de": "Elementliste füllen"
+        }
+      },
+      "description": {
+        "default": "Adds rows to the item list based on the table returned by an SQL query.",
+        "translations": {
+          "pl": "Dodaje wiersze do listy pozycji na podstawie tabeli zwróconej przez zapytanie SQL.",
+          "de": "Fügt der Elementliste Zeilen auf Grundlage der von einer SQL-Abfrage zurückgegebenen Tabelle hinzu."
+        }
+      },
       "assembly": "WebCon.BpsExt.Examples",
       "class": "WebCon.BpsExt.Examples.CustomActions.SetItemList.SetItemList",
       "type": "CustomAction",
       "consents": {
         "database:access": {
-          "reason": "Runs the configured SQL query that returns the rows to put into the item list."
+          "reason": {
+            "default": "Runs the configured SQL query that returns the rows to put into the item list.",
+            "translations": {
+              "pl": "Wykonuje skonfigurowane zapytanie SQL zwracające wiersze do wstawienia na listę pozycji.",
+              "de": "Führt die konfigurierte SQL-Abfrage aus, die die in die Elementliste einzufügenden Zeilen zurückgibt."
+            }
+          }
         }
       }
     },
     {
       "guid": "6ac52e93-89a4-4242-bde7-6c588db952f3",
-      "name": "StartNewDocument",
-      "description": "Action starts new document",
+      "name": {
+        "default": "Start new workflow instance",
+        "translations": {
+          "pl": "Uruchom nowy element obiegu",
+          "de": "Neues Element starten"
+        }
+      },
+      "description": {
+        "default": "Starts a new workflow instance with the form field values from the configuration.",
+        "translations": {
+          "pl": "Uruchamia nowy element obiegu z wartościami atrybutów formularza z konfiguracji.",
+          "de": "Startet ein neues Element mit den Formularfeldwerten aus der Konfiguration."
+        }
+      },
       "assembly": "WebCon.BpsExt.Examples",
       "class": "WebCon.BpsExt.Examples.CustomActions.StartNewDocument.StartNewDocument",
       "type": "CustomAction",
@@ -64,18 +148,42 @@
     },
     {
       "guid": "9afbf904-831f-49a7-ab8d-26408340e37a",
-      "name": "CopyAttachment",
-      "description": "Action copies an attachment from one document to another ",
+      "name": {
+        "default": "Copy attachment",
+        "translations": {
+          "pl": "Kopiuj załącznik",
+          "de": "Anhang kopieren"
+        }
+      },
+      "description": {
+        "default": "Copies an attachment from one workflow instance to another.",
+        "translations": {
+          "pl": "Kopiuje załącznik z jednego elementu obiegu do innego.",
+          "de": "Kopiert einen Anhang von einem Element in ein anderes."
+        }
+      },
       "assembly": "WebCon.BpsExt.Examples",
       "class": "WebCon.BpsExt.Examples.CustomActions.CopyAttachment.CopyAttachment",
       "type": "CustomAction",
       "consents": {
         "attachments:read": {},
         "attachments:write": {
-          "reason": "Adds a copy of the selected attachment to the target workflow instance."
+          "reason": {
+            "default": "Adds a copy of the selected attachment to the target workflow instance.",
+            "translations": {
+              "pl": "Dodaje kopię wybranego załącznika do docelowego elementu obiegu.",
+              "de": "Fügt dem Zielelement eine Kopie des ausgewählten Anhangs hinzu."
+            }
+          }
         },
         "database:access": {
-          "reason": "Runs the configured SQL queries that return the ID of the attachment to copy and the ID of the target workflow instance."
+          "reason": {
+            "default": "Runs the configured SQL queries that return the ID of the attachment to copy and the ID of the target workflow instance.",
+            "translations": {
+              "pl": "Wykonuje skonfigurowane zapytania SQL zwracające identyfikator załącznika do skopiowania oraz identyfikator docelowego elementu obiegu.",
+              "de": "Führt die konfigurierten SQL-Abfragen aus, die die ID des zu kopierenden Anhangs und die ID des Zielelements zurückgeben."
+            }
+          }
         }
       }
     }

@@ -2,15 +2,39 @@
   "$schema": "https://developer.webcon.com/schemas/package-manifest/v1/package-manifest.schema.json",
   "package": {
     "guid": "cace7bc5-ff78-4238-86ce-f3bd14809c58",
-    "name": "WEBCON SDK quick start",
-    "description": "Minimal example plugins for getting started with the WEBCON SDK: a custom data source and a custom action.",
+    "name": {
+      "default": "WEBCON SDK quick start",
+      "translations": {
+        "pl": "Szybki start z WEBCON SDK",
+        "de": "Schnellstart mit dem WEBCON SDK"
+      }
+    },
+    "description": {
+      "default": "Minimal example plugins for getting started with the WEBCON SDK: a custom data source and a custom action.",
+      "translations": {
+        "pl": "Minimalne przykładowe dodatki na początek pracy z WEBCON SDK: niestandardowe źródło danych i akcja użytkownika.",
+        "de": "Minimale Beispiel-Plugins für den Einstieg in das WEBCON SDK: eine benutzerdefinierte Datenquelle und eine benutzerdefinierte Aktion."
+      }
+    },
     "version": "1.0.0"
   },
   "extensions": [
     {
       "guid": "467f4dcd-5c44-4f5b-b551-8ba9a43fea3f",
-      "name": "CustomDataSourceExample",
-      "description": "Example custom data source returning static data",
+      "name": {
+        "default": "Example custom data source",
+        "translations": {
+          "pl": "Przykładowe niestandardowe źródło danych",
+          "de": "Benutzerdefinierte Beispieldatenquelle"
+        }
+      },
+      "description": {
+        "default": "Example custom data source that returns static data.",
+        "translations": {
+          "pl": "Przykładowe niestandardowe źródło danych zwracające dane statyczne.",
+          "de": "Beispiel für eine benutzerdefinierte Datenquelle, die statische Daten zurückgibt."
+        }
+      },
       "assembly": "WebCon.BpsExt.QuickStart",
       "class": "WebCon.BpsExt.QuickStart.CustomDataSourceExample.CustomDataSourceExample",
       "type": "CustomDataSource",
@@ -18,8 +42,20 @@
     },
     {
       "guid": "702e9a36-55b1-4dfc-b487-618f98980c4a",
-      "name": "SetFormField",
-      "description": "Action sets field with the passed value",
+      "name": {
+        "default": "Set form field value",
+        "translations": {
+          "pl": "Ustaw wartość atrybutu",
+          "de": "Formularfeldwert festlegen"
+        }
+      },
+      "description": {
+        "default": "Sets the selected form field to the value passed in the configuration.",
+        "translations": {
+          "pl": "Ustawia w wybranym atrybucie formularza wartość przekazaną w konfiguracji.",
+          "de": "Setzt das ausgewählte Formularfeld auf den in der Konfiguration übergebenen Wert."
+        }
+      },
       "assembly": "WebCon.BpsExt.QuickStart",
       "class": "WebCon.BpsExt.QuickStart.SetFormField.SetFormField",
       "type": "CustomAction",
