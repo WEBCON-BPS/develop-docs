@@ -2,11 +2,21 @@ name: Build .NET
 
 on:
   workflow_dispatch:
+    inputs:
+      release:
+        description: Create a GitHub release with the package
+        type: boolean
+        default: false
+      version:
+        description: Release tag, e.g. 27.1
+        type: string
 
 jobs:
   build:
 
     runs-on: windows-latest
+    permissions:
+      contents: write
 
     defaults:
       run:
@@ -31,25 +41,56 @@ jobs:
       run: npm install
     - name: Copy PhoneNumberJS control to output
       run: Copy-Item WebCon.BpsExt.AdvancedExamples/FormFieldExtensions/PhoneNumber/PhoneNumberJS/package/PhoneNumberJS.bpspkg WebCon.BpsExt.AdvancedExamples/bin/Release/net10.0/
-    - uses: actions/upload-artifact@v4
+    - name: Package WebCon.BpsExt.AdvancedExamples
+      working-directory: WebCon.BpsExt.Examples/WebCon.BpsExt.AdvancedExamples/bin/Release/net10.0
+      run: |
+        Compress-Archive -DestinationPath WebCon.BpsExt.AdvancedExamples.zip -Path @(
+          'WebCon.BpsExt.AdvancedExamples.json'
+          'bom.json'
+          'WebCon.BpsExt.AdvancedExamples.dll'
+          'PhoneNumberJS.bpspkg'
+        )
+    - uses: actions/upload-artifact@v7
       with:
-        name: WebCon.BpsExt.AdvancedExamples
+        path: WebCon.BpsExt.Examples/WebCon.BpsExt.AdvancedExamples/bin/Release/net10.0/WebCon.BpsExt.AdvancedExamples.zip
+        archive: false
         if-no-files-found: error
-        path: |
-          WebCon.BpsExt.Examples/WebCon.BpsExt.AdvancedExamples/bin/Release/net10.0/WebCon.BpsExt.AdvancedExamples.dll
-          WebCon.BpsExt.Examples/WebCon.BpsExt.AdvancedExamples/bin/Release/net10.0/WebCon.BpsExt.AdvancedExamples.json
-          WebCon.BpsExt.Examples/WebCon.BpsExt.AdvancedExamples/bin/Release/net10.0/PhoneNumberJS.bpspkg
-    - uses: actions/upload-artifact@v4
+    - name: Package WebCon.BpsExt.Examples
+      working-directory: WebCon.BpsExt.Examples/WebCon.BpsExt.Examples/bin/Release/net10.0
+      run: |
+        Compress-Archive -DestinationPath WebCon.BpsExt.Examples.zip -Path @(
+          'WebCon.BpsExt.Examples.json'
+          'bom.json'
+          'WebCon.BpsExt.Examples.dll'
+        )
+    - uses: actions/upload-artifact@v7
       with:
-        name: WebCon.BpsExt.Examples
+        path: WebCon.BpsExt.Examples/WebCon.BpsExt.Examples/bin/Release/net10.0/WebCon.BpsExt.Examples.zip
+        archive: false
         if-no-files-found: error
-        path: |
-          WebCon.BpsExt.Examples/WebCon.BpsExt.Examples/bin/Release/net10.0/WebCon.BpsExt.Examples.dll
-          WebCon.BpsExt.Examples/WebCon.BpsExt.Examples/bin/Release/net10.0/WebCon.BpsExt.Examples.json
-    - uses: actions/upload-artifact@v4
+    - name: Package WebCon.BpsExt.QuickStart
+      working-directory: WebCon.BpsExt.Examples/WebCon.BpsExt.QuickStart/bin/Release/net10.0
+      run: |
+        Compress-Archive -DestinationPath WebCon.BpsExt.QuickStart.zip -Path @(
+          'WebCon.BpsExt.QuickStart.json'
+          'bom.json'
+          'WebCon.BpsExt.QuickStart.dll'
+        )
+    - uses: actions/upload-artifact@v7
       with:
-        name: WebCon.BpsExt.QuickStart
+        path: WebCon.BpsExt.Examples/WebCon.BpsExt.QuickStart/bin/Release/net10.0/WebCon.BpsExt.QuickStart.zip
+        archive: false
         if-no-files-found: error
-        path: |
-          WebCon.BpsExt.Examples/WebCon.BpsExt.QuickStart/bin/Release/net10.0/WebCon.BpsExt.QuickStart.dll
-          WebCon.BpsExt.Examples/WebCon.BpsExt.QuickStart/bin/Release/net10.0/WebCon.BpsExt.QuickStart.json
+    - name: Create release
+      if: inputs.release
+      env:
+        GH_TOKEN: ${{ github.token }}
+        VERSION: ${{ inputs.version }}
+        DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+      run: |
+        if (-not $env:VERSION) { throw 'Set the version input to create a release.' }
+        if ($env:GITHUB_REF_NAME -ne $env:DEFAULT_BRANCH) { throw 'Releases are created only from the default branch.' }
+        gh release create $env:VERSION --target $env:GITHUB_SHA --title $env:VERSION --generate-notes `
+          WebCon.BpsExt.AdvancedExamples/bin/Release/net10.0/WebCon.BpsExt.AdvancedExamples.zip `
+          WebCon.BpsExt.Examples/bin/Release/net10.0/WebCon.BpsExt.Examples.zip `
+          WebCon.BpsExt.QuickStart/bin/Release/net10.0/WebCon.BpsExt.QuickStart.zip
